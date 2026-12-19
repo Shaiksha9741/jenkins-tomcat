@@ -1,0 +1,49 @@
+pipeline {
+    agent none
+
+    stages {
+
+        stage('Checkout and Build and test') {
+            agent { label 'built-in' }
+            steps {
+                git branch: 'master',
+                    url: 'https://github.com/Shaiksha9741/jenkins-tomcat.git'
+
+                dir('javaapp-tomcat') {
+                    sh 'mvn clean package -DskipTests'
+                    sh 'trivy fs .'
+                }
+
+            }
+        }
+
+        stage('Deploy') {
+            agent { label 'tomcat-agent' }
+            steps {
+
+                sh '''
+                    sudo cp javaapp-tomcat/target/artisantek-app.war /opt/tomcat/webapps/ROOT.war
+                    sudo systemctl restart tomcat
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            emailext(
+                to: 'shaiksha9741@gmail.com',
+                subject: 'Build Successful',
+                body: 'Application deployed successfully to Tomcat.'
+            )
+        }
+
+        failure {
+            emailext(
+                to: 'shaiksha9741@gmail.com',
+                subject: 'Build Failed',
+                body: 'Pipeline failed. Check Jenkins console output.'
+            )
+        }
+    }
+}
