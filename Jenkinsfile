@@ -27,7 +27,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                  cd target
+                  cd /var/lib/jenkins/workspace/assign-Q2/target
                   java -jar *.jar
                 '''
             }
