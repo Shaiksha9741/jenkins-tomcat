@@ -28,8 +28,8 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                  cd /var/lib/jenkins/workspace/assign-Q2/javaapp-standalone
-                  java -jar *.jar
+                  cd /var/lib/jenkins/workspace/assign-Q2/javaapp-standalone/target
+                  java -jar java-sample-21-1.0.0-shaded.jar
                 '''
             }
         }
