@@ -27,8 +27,8 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                  sudo cp target/artisantek-app.war /opt/tomcat/webapps/
-                  sudo systemctl restart tomcat
+                  sudo cp target
+                  java -jar *.jar
                 '''
             }
         }
