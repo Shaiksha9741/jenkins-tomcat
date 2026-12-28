@@ -27,7 +27,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                  sudo cp target
+                  cd target
                   java -jar *.jar
                 '''
             }
