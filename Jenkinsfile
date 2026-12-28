@@ -29,6 +29,7 @@ pipeline {
             steps {
                 sh '''
                   cd /var/lib/jenkins/workspace/assign-Q2/javaapp-standalone/target
+                  ls -lh
                   java -jar java-sample-21-1.0.0-shaded.jar
                 '''
             }
