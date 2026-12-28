@@ -11,14 +11,16 @@ pipeline {
         }
 
         stage('Unit Testing') {
-            steps {
+            steps { dir('javaapp-standalone'){
                 sh 'mvn test'
+            }
             }
         }
 
         stage('Build') {
-            steps {
+            steps { dir('javaapp-standalone'){
                 sh 'mvn clean package'
+            }
             }
         }
 
